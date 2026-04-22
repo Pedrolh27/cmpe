@@ -1,0 +1,51 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Available Slots</title>
+    <link rel="stylesheet" th:href="@{/css/appointments.css}">
+</head>
+
+<body>
+<div class="container">
+    <h1>Available Slots</h1>
+
+    <!-- NAV -->
+    <div class="nav">
+        <a th:href="@{/}"><button type="button">Home</button></a>
+        <a th:href="@{/slots}"><button type="button">View Slots</button></a>
+        <a th:href="@{/appointments/new}"><button type="button">Book Appointment</button></a>
+        <a th:href="@{/appointments}"><button type="button">View Appointments</button></a>
+
+    </div>
+
+    <div class="section">
+        <table>
+            <thead>
+            <tr>
+                <th>Slot</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${slots}">
+                <td th:text="${s}">03-08-2026 10:00</td>
+                <td>
+                    <a th:href="@{/appointments/new(slot=${s})}">
+                        <button type="button">Book This Slot</button>
+                    </a>
+                </td>
+            </tr>
+
+            <!-- Optional empty state -->
+            <tr th:if="${#lists.isEmpty(slots)}">
+                <td colspan="2" style="text-align:center; color: rgba(71, 85, 105, 0.95);">
+                    No available slots right now.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

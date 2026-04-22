@@ -1,0 +1,58 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Confirmation</title>
+    <link rel="stylesheet" th:href="@{/css/appointments.css}">
+</head>
+
+<body>
+<div class="container">
+    <h1>Appointment Confirmed ✅</h1>
+
+    <!-- NAV -->
+    <div class="nav">
+        <a th:href="@{/}"><button type="button">Home</button></a>
+        <a th:href="@{/slots}"><button type="button">View Slots</button></a>
+        <a th:href="@{/appointments/new}"><button type="button">Book Appointment</button></a>
+        <a th:href="@{/appointments}"><button type="button">View Appointments</button></a>
+
+    </div>
+
+    <div class="section" style="text-align:center;">
+        <p style="margin: 0 0 12px; color: rgba(71, 85, 105, 0.95);">
+            Thanks, <strong th:text="${appointment.fullName}">Name</strong>! Your appointment is booked.
+        </p>
+    </div>
+
+    <div class="section">
+        <table>
+            <thead>
+            <tr>
+                <th>Field</th>
+                <th>Details</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Date</td>
+                <td th:text="${appointment.date}">2026-03-08</td>
+            </tr>
+            <tr>
+                <td>Time</td>
+                <td th:text="${appointment.time}">10:00</td>
+            </tr>
+            <tr>
+                <td>Duration</td>
+                <td><span th:text="${appointment.durationMinutes}">30</span> minutes</td>
+            </tr>
+            <tr>
+                <td>Description</td>
+                <td th:text="${appointment.description}">Consultation</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

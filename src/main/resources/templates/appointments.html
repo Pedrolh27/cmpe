@@ -1,0 +1,104 @@
+
+
+<!--<!doctype html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8" />-->
+<!--  <title>Appointments</title>-->
+<!--  <link rel="stylesheet" th:href="@{/css/appointments.css}">-->
+<!--</head>-->
+
+
+<!--<body>-->
+<!--<div class="container">-->
+<!--  <h1>HRZ Construction Appointments</h1>-->
+
+<!--&lt;!&ndash;  <h2>Create appointment</h2>&ndash;&gt;-->
+<!--  <form th:action="@{/appointments}" th:object="${form}" method="post">-->
+
+<!--    <label>-->
+<!--      Full Name-->
+<!--      <input type="text" th:field="*{fullName}" required />-->
+<!--    </label>-->
+
+<!--    <label>-->
+<!--      Phone Number-->
+<!--      <input type="text" th:field="*{phoneNumber}" required />-->
+<!--    </label>-->
+
+<!--    <label>-->
+<!--      Email Address-->
+<!--      <input type="text" th:field="*{emailAddress}" required />-->
+<!--    </label>-->
+
+<!--    <label>-->
+<!--      City-->
+<!--      <input type="text" th:field="*{city}" required />-->
+<!--    </label>-->
+
+<!--    <label>-->
+<!--      Description-->
+<!--      <input type="text" th:field="*{description}" required />-->
+<!--    </label>-->
+
+<!--    <label>-->
+<!--      Date-->
+<!--      <input type="date"-->
+<!--             name="date"-->
+<!--             th:value="${form.date != null ? #temporals.format(form.date, 'yyyy-MM-dd') : ''}"-->
+<!--             required />-->
+<!--    </label>-->
+
+<!--    <label>-->
+<!--      Time-->
+<!--      <input type="time"-->
+<!--             name="time"-->
+<!--             th:value="${form.time != null ? #temporals.format(form.time, 'H:mm') : ''}"-->
+<!--             step="60"-->
+<!--             required />-->
+<!--    </label>-->
+
+
+
+<!--    <label>-->
+<!--      Duration (minutes)-->
+<!--      <input type="number" th:field="*{durationMinutes}" min="5" step="5" value="30" required />-->
+<!--    </label>-->
+
+<!--    <button type="submit">Create Appointment</button>-->
+
+<!--  </form>-->
+
+<!--  <table>-->
+<!--    <thead>-->
+<!--    <tr>-->
+<!--      <th>Description</th>-->
+<!--      <th>Date</th>-->
+<!--      <th>Time</th>-->
+<!--      <th>Duration</th>-->
+<!--      <th>Actions</th>-->
+<!--    </tr>-->
+<!--    </thead>-->
+
+<!--    <tbody>-->
+<!--    <tr th:each="a : ${appointments}">-->
+<!--      <td th:text="${a.description}">Description</td>-->
+<!--      <td th:text="${a.date}"></td>-->
+<!--      <td th:text="${a.time}"></td>-->
+<!--      <td th:text="${a.durationMinutes}"></td>-->
+
+<!--      <td class="actions">-->
+<!--        &lt;!&ndash; Cancel &ndash;&gt;-->
+<!--        <form th:action="@{/appointments/{id}/cancel(id=${a.id})}" method="post" style="display:inline;">-->
+<!--          <button type="submit">Cancel</button>-->
+<!--        </form>-->
+
+<!--        &lt;!&ndash; Update (go to edit page) &ndash;&gt;-->
+<!--        <form th:action="@{/appointments/{id}/edit(id=${a.id})}" method="get" style="display:inline;">-->
+<!--          <button type="submit">Update</button>-->
+<!--        </form>-->
+<!--      </td>-->
+<!--    </tr>-->
+<!--    </tbody>-->
+<!--  </table>-->
+<!--</html>-->

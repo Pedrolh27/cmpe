@@ -1,0 +1,77 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Book Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/appointments.css}">
+</head>
+
+<body>
+<div class="container">
+    <h1>Book Appointment</h1>
+
+    <!-- NAV -->
+    <div class="nav">
+        <a th:href="@{/}"><button type="button">Home</button></a>
+        <a th:href="@{/slots}"><button type="button">View Slots</button></a>
+        <a th:href="@{/appointments/new}"><button type="button">Book Appointment</button></a>
+        <a th:href="@{/appointments}"><button type="button">View Appointments</button></a>
+
+    </div>
+
+    <div class="section">
+        <form th:action="@{/appointments}" th:object="${form}" method="post">
+
+            <label>
+                Full Name
+                <input type="text" th:field="*{fullName}" required />
+            </label>
+
+            <label>
+                Phone Number
+                <input type="text" th:field="*{phoneNumber}" required />
+            </label>
+
+            <label>
+                Email Address
+                <input type="text" th:field="*{emailAddress}" required />
+            </label>
+
+            <label>
+                City
+                <input type="text" th:field="*{city}" required />
+            </label>
+
+            <label>
+                Description
+                <input type="text" th:field="*{description}" required />
+            </label>
+
+            <label>
+                Date
+                <input type="date"
+                       name="date"
+                       th:value="${form.date != null ? #temporals.format(form.date, 'yyyy-MM-dd') : ''}"
+                       required />
+            </label>
+
+            <label>
+                Time
+                <input type="time"
+                       name="time"
+                       th:value="${form.time != null ? #temporals.format(form.time, 'H:mm') : ''}"
+                       step="60"
+                       required />
+            </label>
+
+            <label>
+                Duration (minutes)
+                <input type="number" th:field="*{durationMinutes}" min="5" step="5" value="30" required />
+            </label>
+
+            <button type="submit">Create Appointment</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

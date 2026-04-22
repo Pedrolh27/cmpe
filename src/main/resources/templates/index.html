@@ -1,0 +1,28 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>HRZ Construction</title>
+    <link rel="stylesheet" th:href="@{/css/appointments.css}">
+</head>
+
+<body>
+<div class="container">
+    <h1>HRZ Construction Appointments</h1>
+
+    <!-- NAV (same on every page) -->
+    <div class="nav">
+        <a th:href="@{/slots}"><button type="button">View Slots</button></a>
+        <a th:href="@{/appointments/new}"><button type="button">Book Appointment</button></a>
+        <a th:href="@{/appointments}"><button type="button">View Appointments</button></a>
+
+    </div>
+
+    <div class="section" style="text-align:center;">
+        <p style="color: rgba(71, 85, 105, 0.95); margin: 0;">
+            Choose an option above to view available times or book an appointment.
+        </p>
+    </div>
+</div>
+</body>
+</html>
